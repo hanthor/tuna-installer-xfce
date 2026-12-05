@@ -2,8 +2,8 @@
   "flavor": "xfce",
   "frames": 8,
   "rendered_frames": 8,
-  "advanced_transitions": 7,
-  "visual_states": 8,
+  "advanced_transitions": 6,
+  "visual_states": 7,
   "activation_key": null,
   "ocr": false,
   "screens": {
@@ -92,66 +92,66 @@
       "name": "source",
       "png": "docs/screenshots/02-source.png",
       "rendered": true,
-      "colours": 275,
-      "ink": 0.010070899129874316,
-      "stddev": 0.06583205852672426
+      "colours": 278,
+      "ink": 0.009829197550757332,
+      "stddev": 0.06527637654435844
     },
     {
       "name": "destination",
       "png": "docs/screenshots/03-destination.png",
       "rendered": true,
       "colours": 278,
-      "ink": 0.013374154044473091,
-      "stddev": 0.07693256386909605
+      "ink": 0.009829197550757332,
+      "stddev": 0.06527637654435844
     },
     {
       "name": "setup",
       "png": "docs/screenshots/04-setup.png",
       "rendered": true,
-      "colours": 288,
-      "ink": 0.009157804275432377,
-      "stddev": 0.06474149090129888
+      "colours": 299,
+      "ink": 0.009426361585562358,
+      "stddev": 0.06541201295610273
     },
     {
       "name": "identity",
       "png": "docs/screenshots/05-identity.png",
       "rendered": true,
-      "colours": 217,
-      "ink": 0.006445375443119562,
-      "stddev": 0.05661212444352665
+      "colours": 230,
+      "ink": 0.006713932753249543,
+      "stddev": 0.0573574420077979
     },
     {
       "name": "confirm",
       "png": "docs/screenshots/06-confirm.png",
       "rendered": true,
-      "colours": 265,
-      "ink": 0.014314104629928026,
-      "stddev": 0.07628071394425803
+      "colours": 278,
+      "ink": 0.01439467182296702,
+      "stddev": 0.07636880434558903
     },
     {
       "name": "progress",
       "png": "docs/screenshots/07-progress.png",
       "rendered": true,
-      "colours": 301,
+      "colours": 300,
       "ink": 0.0352347190890536,
-      "stddev": 0.14620655160270776
+      "stddev": 0.1461936060841786
     },
     {
       "name": "done",
       "png": "docs/screenshots/08-done.png",
       "rendered": true,
-      "colours": 197,
+      "colours": 195,
       "ink": 0.006901922870340531,
-      "stddev": 0.061245670178639786
+      "stddev": 0.06123042759761492
     }
   ],
   "transition_pixels": [
-    9105,
-    8915,
-    10505,
+    9086,
+    0,
+    8913,
     9883,
-    11734,
-    19021,
+    11727,
+    19007,
     21551
   ],
   "spec_drift": [
