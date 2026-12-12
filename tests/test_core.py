@@ -180,6 +180,24 @@ class TestWriteRecipe:
         assert json.load(open(path)) == {"x": 1}
         assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
 
+    def test_refuses_group_or_world_accessible_recipe_dir(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+        other = tmp_path / "tuna-installer"
+        other.mkdir(mode=0o755)
+        os.chmod(other, 0o755)  # mkdir mode is masked by umask
+        with pytest.raises(RuntimeError, match="not a private directory"):
+            core.write_recipe({"x": 1})
+        assert list(other.iterdir()) == []
+
+    def test_refuses_symlinked_recipe_dir(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+        target = tmp_path / "attacker"
+        target.mkdir(mode=0o700)
+        os.symlink(target, tmp_path / "tuna-installer")
+        with pytest.raises(RuntimeError, match="not a private directory"):
+            core.write_recipe({"x": 1})
+        assert list(target.iterdir()) == []
+
 
 # ─── fisherman invocation ────────────────────────────────────────────────────
 

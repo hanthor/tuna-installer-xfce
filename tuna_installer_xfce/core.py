@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shlex
+import stat
 import subprocess
 import tempfile
 
@@ -284,14 +285,29 @@ def human_size(nbytes):
 
 # --- recipe -------------------------------------------------------------------
 
+def _recipe_dir(base):
+    """Return <base>/tuna-installer, created 0700 and checked to be ours.
+
+    The fallback base is the shared /tmp, where another local user can
+    pre-create the directory. The recipe is later read by root, so refuse
+    anything that is not a private directory owned by this user."""
+    rundir = os.path.join(base, "tuna-installer")
+    os.makedirs(rundir, mode=0o700, exist_ok=True)
+    st = os.lstat(rundir)
+    if (not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid()
+            or st.st_mode & 0o077):
+        raise RuntimeError(f"{rundir} is not a private directory owned by "
+                           "this user; refusing to write the recipe there")
+    return rundir
+
+
 def write_recipe(recipe):
     """Write the recipe 0600 under XDG_RUNTIME_DIR; return its path.
 
     The recipe may hold a LUKS passphrase and a user password — never put it
     somewhere world-readable."""
     base = os.environ.get("XDG_RUNTIME_DIR") or tempfile.gettempdir()
-    rundir = os.path.join(base, "tuna-installer")
-    os.makedirs(rundir, mode=0o700, exist_ok=True)
+    rundir = _recipe_dir(base)
     fd, path = tempfile.mkstemp(dir=rundir, suffix=".json")
     with os.fdopen(fd, "w") as f:
         json.dump(recipe, f, indent=2)
